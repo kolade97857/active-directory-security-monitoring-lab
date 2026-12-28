@@ -1,0 +1,21 @@
+highlight_filename,source_filename,description
+01-ad-organizational-units.png,24-AD-Organizational-Units.webp,AD domain tree and organisational units.
+02-ad-user-accounts.png,VirtualBox_AD-DC01_20_12_2026_19_24_05.webp,Alice Smith and Bob Jones in the Corp-Users OU.
+03-ad-security-group.png,VirtualBox_AD-DC01_20_12_2026_19_24_27.webp,GG-SOC-Analysts group in Corp-Groups.
+04-domain-controller-audit-policy.png,VirtualBox_AD-DC01_21_12_2026_14_31_34.webp,Kerberos Authentication Service and Credential Validation audited for success and failure.
+05-workstation-gpo-applied.png,VirtualBox_AD-WS01-W11_21_12_2026_12_01_02.webp,Workstation security baseline and WEF client GPO shown as applied.
+06-wef-source-active.png,VirtualBox_AD-DC01_27_12_2026_13_25_37.webp,Final WEF source-initiated subscription Active; source Active; LastError 0.
+07-forwarded-explicit-credentials.png,VirtualBox_AD-DC01_27_12_2026_13_26_18.webp,Forwarded Event ID 4648 for alice.smith on AD-WS01.
+08-client-three-failed-logons.png,VirtualBox_AD-WS01-W11_27_12_2026_13_43_52(1).webp,Three local Event ID 4625 entries generated during controlled testing.
+09-splunk-failed-login-detection.png,image(5).webp,Splunk search confirms three failed logons in a five-minute bucket.
+10-splunk-explicit-credential-search.png,image(8).webp,"Splunk results for Event ID 4648, including the alice.smith test event."
+11-splunk-kerberos-search.png,image(9).webp,"Splunk results for Event ID 4771, alice.smith, source address and 0x18 code."
+12-dashboard-failed-logins.png,image(20261227-142425).webp,Dashboard panel for multiple failed logins.
+13-dashboard-explicit-credentials.png,image(20261227-142510).webp,Dashboard panel for explicit credential usage.
+14-dashboard-kerberos-failures.png,image(20261227-142452).webp,Dashboard panel for Kerberos pre-authentication failures.
+15-dashboard-successful-logons.png,image(20261227-142438).webp,Dashboard panel for successful logons.
+16-dashboard-authentication-summary.png,image(20261227-142524).webp,Authentication event summary column chart.
+17-winrm-and-wec-services.png,VirtualBox_AD-DC01_25_12_2026_14_40_21.webp,WinRM and Windows Event Collector services/listener configuration.
+18-splunk-forwarder-connectivity.png,VirtualBox_AD-WS01-W11_25_12_2026_14_05_41.webp,Client TCP connectivity test to the Splunk receiver on port 9997.
+19-domain-join-verification.png,VirtualBox_AD-WS01-W11_19_12_2026_21_16_49.webp,Domain membership validation for AD-WS01.
+20-lockout-policy-review.png,VirtualBox_AD-DC01_27_12_2026_13_40_51(1).webp,Domain password policy query showing lockout threshold set to 0.

@@ -1,0 +1,26 @@
+# Example inputs used by the Domain Controller Universal Forwarder.
+# Review and adapt paths/index names before deployment.
+
+[WinEventLog://Security]
+disabled = 0
+index = main
+start_from = oldest
+current_only = 1
+checkpointInterval = 5
+renderXml = 1
+
+[WinEventLog://System]
+disabled = 0
+index = main
+start_from = oldest
+current_only = 1
+checkpointInterval = 5
+renderXml = 1
+
+[WinEventLog://ForwardedEvents]
+disabled = 0
+index = main
+start_from = oldest
+current_only = 0
+checkpointInterval = 5
+renderXml = 1

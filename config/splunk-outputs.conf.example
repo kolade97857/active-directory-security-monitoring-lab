@@ -1,0 +1,8 @@
+# Example forwarding target configured on AD-DC01.
+# 192.168.56.1 is the Dell host running Splunk Enterprise in this lab.
+
+[tcpout]
+defaultGroup = default-autolb-group
+
+[tcpout:default-autolb-group]
+server = 192.168.56.1:9997

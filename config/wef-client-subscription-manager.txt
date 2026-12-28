@@ -1,0 +1,9 @@
+Group Policy: GPO-Workstation-WEF-Client
+Registry location:
+  HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\EventForwarding\SubscriptionManager
+
+Value:
+  server=http://AD-DC01.corp.local:5985/wsman/SubscriptionManager/WEC,Refresh=60
+
+Note: HTTP/5985 was used in this isolated host-only lab. For production, prefer HTTPS/5986,
+restrict firewall sources, and apply organisation-approved WinRM hardening.

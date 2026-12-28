@@ -1,0 +1,10 @@
+index=main host=AD-DC01 sourcetype="XmlWinEventLog:ForwardedEvents" earliest=-24h latest=now
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| rex field=_raw "<Computer>(?<SourceComputer>[^<]+)</Computer>"
+| rex field=_raw "<Data Name='TargetUserName'>(?<TargetUserName>[^<]*)</Data>"
+| rex field=_raw "<Data Name='TargetDomainName'>(?<TargetDomainName>[^<]*)</Data>"
+| search EventCode=4625
+| bin _time span=5m
+| stats count as failed_attempts by _time SourceComputer TargetDomainName TargetUserName
+| where failed_attempts >= 3
+| table _time SourceComputer TargetDomainName TargetUserName failed_attempts

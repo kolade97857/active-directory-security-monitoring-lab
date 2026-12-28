@@ -1,0 +1,25 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Runtime / generated data
+*.log
+*.evtx
+*.dmp
+*.pcap
+*.pcapng
+*.bak
+*.tmp
+
+# Secrets and local-only configuration
+.env
+*.secrets
+secrets/
+local/
+
+# Splunk index / dispatch data must never be committed
+var/
+indexes/
+_dispatch/

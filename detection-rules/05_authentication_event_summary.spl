@@ -1,0 +1,12 @@
+index=main host=AD-DC01 earliest=-24h
+(sourcetype="XmlWinEventLog:ForwardedEvents" OR sourcetype="XmlWinEventLog:Security")
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| eval EventCategory=case(
+    EventCode=="4624","Successful logons",
+    EventCode=="4625","Failed logons",
+    EventCode=="4648","Explicit credential usage",
+    EventCode=="4771","Kerberos failures"
+)
+| where isnotnull(EventCategory)
+| stats count AS Events by EventCategory
+| sort EventCategory
